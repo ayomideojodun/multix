@@ -1,0 +1,14 @@
+name: Keep Supabase Awake
+on:
+  schedule:
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s -X GET "https://qjvappuybyrhwbjkdbih.supabase.co/rest/v1/app_config?select=id" \
+            -H "apikey: sb_publishable_uhqpfeD-vTNUA3ZuR5HaBw_sM7pN4ii"
