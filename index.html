@@ -8,71 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-  :root{
-    --bg:#0A0E16;
-    --card:#121826;
-    --card2:#1A2233;
-    --line:#263044;
-    --text:#E9EEF7;
-    --dim:#8B98AE;
-    --blue:#2F7BFF;
-    --violet:#6C5CFF;
-    --green:#34D399;
-    --red:#FF5C6C;
-    --maxw:1080px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',system-ui,sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.wordmark{
-    font-family:'Sora',system-ui,sans-serif;
-    font-weight:700;
-    letter-spacing:-0.01em;
-    margin:0;
-  }
-  a{color:inherit;}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  .dim{color:var(--dim);}
-
-  /* header */
-  header{
-    position:sticky; top:0; z-index:20;
-    background:rgba(10,14,22,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--maxw); margin:0 auto;}
-  .brand{display:flex; align-items:center; gap:10px;}
-  .logo{
-    width:34px; height:34px; border-radius:9px;
-    background:linear-gradient(135deg, var(--blue), var(--violet));
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Sora',sans-serif; font-weight:800; color:#fff; font-size:17px;
-  }
-  .wordmark{font-size:19px;}
-  .navlinks{display:flex; gap:28px; font-size:15px;}
-  .navlinks a{color:var(--dim); text-decoration:none;}
-  .navlinks a:hover{color:var(--text);}
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:13px 22px; border-radius:12px; font-weight:600; font-size:15px;
-    text-decoration:none; border:1px solid transparent; cursor:pointer;
-  }
-  .btn-primary{background:var(--blue); color:#fff;}
-  .btn-primary:hover{background:#2468df;}
-  .btn-ghost{background:transparent; border-color:var(--line); color:var(--text);}
-  .btn-ghost:hover{border-color:var(--blue);}
-  .btn-sm{padding:9px 16px; font-size:14px;}
-
-  /* hero */
   .hero{padding:84px 0 60px;}
   .hero-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center;}
   .eyebrow{color:var(--blue); font-weight:600; font-size:14px; margin-bottom:14px;}
@@ -81,7 +18,6 @@
   .hero-actions{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap;}
   .hero-note{margin-top:14px; font-size:13px; color:var(--dim);}
 
-  /* notification mockup */
   .mock{position:relative; height:340px;}
   .mcard{
     position:absolute; width:250px; background:var(--card); border:1px solid var(--line);
@@ -92,32 +28,19 @@
   .mcard .icon{width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--blue),var(--violet)); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#fff;}
   .mcard .name{font-weight:600; font-size:14px;}
   .mcard .msg{margin-top:12px; font-size:13px; color:var(--dim);}
-  .badge{
-    margin-left:auto; background:var(--red); color:#fff; font-size:11px; font-weight:700;
-    min-width:20px; height:20px; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0 6px;
-  }
+  .badge{margin-left:auto; background:var(--red); color:#fff; font-size:11px; font-weight:700; min-width:20px; height:20px; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0 6px;}
   .m1{top:0; left:10px; z-index:3; animation-delay:.05s;}
   .m2{top:76px; left:70px; z-index:2; animation-delay:.2s;}
   .m3{top:152px; left:40px; z-index:1; animation-delay:.35s;}
   @keyframes rise{to{opacity:1; transform:translateY(0) scale(1);}}
-  @media (prefers-reduced-motion:reduce){
-    .mcard{animation:none; opacity:1; transform:none;}
-    html{scroll-behavior:auto;}
-  }
+  @media (prefers-reduced-motion:reduce){ .mcard{animation:none; opacity:1; transform:none;} html{scroll-behavior:auto;} }
 
-  section{padding:64px 0;}
-  .section-head{max-width:56ch; margin-bottom:40px;}
-  .section-head h2{font-size:30px;}
-  .section-head p{margin-top:12px; color:var(--dim); font-size:16px;}
-
-  /* steps */
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
   .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px;}
   .step .num{font-family:'Sora',sans-serif; font-weight:700; font-size:14px; color:var(--blue); margin-bottom:10px;}
   .step h3{font-size:17px; margin-bottom:8px;}
   .step p{color:var(--dim); font-size:14.5px; margin:0;}
 
-  /* pricing */
   .plans{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
   .plan{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px;}
   .plan.feat{border-color:var(--blue);}
@@ -135,47 +58,45 @@
   .pack .price{font-weight:700; font-size:19px;}
   .pack p{margin:6px 0 0; font-size:13.5px; color:var(--dim);}
 
-  /* faq */
-  .faq{display:grid; gap:14px;}
+  .faq-layout{display:grid; grid-template-columns:220px 1fr; gap:40px; align-items:start;}
+  .faq-topics{position:sticky; top:90px; display:flex; flex-direction:column; gap:4px;}
+  .faq-topics a{padding:10px 14px; border-radius:10px; text-decoration:none; color:var(--dim); font-size:14.5px; font-weight:500; border-left:2px solid transparent;}
+  .faq-topics a:hover{color:var(--text); background:var(--card);}
+  .faq-cat{margin-bottom:40px; scroll-margin-top:90px;}
+  .faq-cat h3{font-size:21px; margin-bottom:16px;}
+  .faq-group{display:grid; gap:12px;}
   details{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:4px 18px;}
-  summary{cursor:pointer; padding:16px 0; font-weight:600; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center;}
+  summary{cursor:pointer; padding:16px 0; font-weight:600; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;}
   summary::-webkit-details-marker{display:none;}
-  summary .plus{color:var(--dim); font-size:20px; font-weight:400;}
+  summary .plus{color:var(--dim); font-size:20px; font-weight:400; flex-shrink:0;}
   details[open] summary .plus{color:var(--blue);}
   .faq-a{padding:0 0 18px; color:var(--dim); font-size:14.5px; max-width:66ch;}
-
-  footer{border-top:1px solid var(--line); padding:36px 0; margin-top:20px;}
-  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
-  .foot-links{display:flex; gap:20px; font-size:14px;}
-  .foot-links a{color:var(--dim); text-decoration:none;}
-  .foot-links a:hover{color:var(--text);}
 
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;}
     .mock{height:300px; margin-top:10px;}
     .steps,.plans,.packs{grid-template-columns:1fr 1fr;}
-    .navlinks{display:none;}
     h1{font-size:34px;}
+    .faq-layout{grid-template-columns:1fr;}
+    .faq-topics{position:static; flex-direction:row; overflow-x:auto; padding-bottom:6px;}
   }
-  @media (max-width:560px){
-    .steps,.plans,.packs{grid-template-columns:1fr;}
-  }
+  @media (max-width:560px){ .steps,.plans,.packs{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <div class="brand">
+    <a class="brand" href="index.html">
       <div class="logo">X</div>
       <div class="wordmark">MultiX</div>
-    </div>
+    </a>
     <nav class="navlinks">
       <a href="#how">How it works</a>
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" id="headerDownload" href="#download">Download</a>
+    <a class="btn btn-primary btn-sm" href="#download">Download</a>
   </div>
 </header>
 
@@ -240,53 +161,17 @@
     </div>
 
     <div class="plans">
-      <div class="plan">
-        <div class="tag">Base plan</div>
-        <h3>1 month</h3>
-        <div class="price">$13</div>
-        <ul><li>10 clones</li><li>3 devices</li></ul>
-      </div>
-      <div class="plan">
-        <div class="tag">Base plan</div>
-        <h3>3 months</h3>
-        <div class="price">$23</div>
-        <ul><li>10 clones</li><li>3 devices</li></ul>
-      </div>
-      <div class="plan feat">
-        <div class="tag">Base plan</div>
-        <h3>6 months</h3>
-        <div class="price">$34</div>
-        <ul><li>10 clones</li><li>3 devices</li></ul>
-      </div>
-      <div class="plan">
-        <div class="tag">Base plan</div>
-        <h3>1 year</h3>
-        <div class="price">$44</div>
-        <ul><li>10 clones</li><li>3 devices</li></ul>
-      </div>
+      <div class="plan"><div class="tag">Base plan</div><h3>1 month</h3><div class="price">$13</div><ul><li>10 clones</li><li>3 devices</li></ul></div>
+      <div class="plan"><div class="tag">Base plan</div><h3>3 months</h3><div class="price">$23</div><ul><li>10 clones</li><li>3 devices</li></ul></div>
+      <div class="plan feat"><div class="tag">Base plan</div><h3>6 months</h3><div class="price">$34</div><ul><li>10 clones</li><li>3 devices</li></ul></div>
+      <div class="plan"><div class="tag">Base plan</div><h3>1 year</h3><div class="price">$44</div><ul><li>10 clones</li><li>3 devices</li></ul></div>
     </div>
 
     <div class="packs">
-      <div class="pack">
-        <h4>Echo Pack</h4>
-        <div class="price">$17</div>
-        <p>+20 clones, one time</p>
-      </div>
-      <div class="pack">
-        <h4>Mirror Pack</h4>
-        <div class="price">$37</div>
-        <p>+30 clones, one time</p>
-      </div>
-      <div class="pack">
-        <h4>Phantom Pack</h4>
-        <div class="price">$57</div>
-        <p>+50 clones, one time</p>
-      </div>
-      <div class="pack">
-        <h4>Legion Pack</h4>
-        <div class="price">$95</div>
-        <p>+100 clones, one time</p>
-      </div>
+      <div class="pack"><h4>Echo Pack</h4><div class="price">$17</div><p>+20 clones, one time</p></div>
+      <div class="pack"><h4>Mirror Pack</h4><div class="price">$37</div><p>+30 clones, one time</p></div>
+      <div class="pack"><h4>Phantom Pack</h4><div class="price">$57</div><p>+50 clones, one time</p></div>
+      <div class="pack"><h4>Legion Pack</h4><div class="price">$95</div><p>+100 clones, one time</p></div>
     </div>
   </section>
 
@@ -295,34 +180,86 @@
       <h2>Download MultiX</h2>
       <p>Installs directly on your phone. Android will ask you to allow apps from this source the first time — that's expected, and MultiX walks you through it.</p>
     </div>
-    <a class="btn btn-primary" id="mainDownload" href="https://github.com/ayomideojodun/multix/releases/latest/download/MultiX.apk">Download MultiX for Android</a>
+    <a class="btn btn-primary" href="https://YOUR_GITHUB_USERNAME.github.io/multix/releases/latest/download/MultiX.apk">Download MultiX for Android</a>
   </section>
 
   <section id="faq" class="wrap">
     <div class="section-head">
       <h2>Questions</h2>
+      <p>Pick a topic, or just scroll — everything's on this page.</p>
     </div>
-    <div class="faq">
-      <details>
-        <summary>Is this safe to use with my real Discord accounts? <span class="plus">+</span></summary>
-        <div class="faq-a">Each clone is a separate, independently signed copy of Discord. We'd still suggest keeping at least one account on the official app, since running a modified client isn't something Discord's terms account for.</div>
-      </details>
-      <details>
-        <summary>Why isn't this on the Play Store? <span class="plus">+</span></summary>
-        <div class="faq-a">Google doesn't allow apps that modify other apps' packages. That's normal for tools like this — you install it the same safe way you'd install any file from a browser.</div>
-      </details>
-      <details>
-        <summary>Does it work on iPhone? <span class="plus">+</span></summary>
-        <div class="faq-a">Not currently. MultiX is Android only.</div>
-      </details>
-      <details>
-        <summary>What happens if I stop paying? <span class="plus">+</span></summary>
-        <div class="faq-a">Your clones stop opening until you renew. Nothing is deleted — reactivating your plan brings everything straight back, including any packs you've already bought.</div>
-      </details>
-      <details>
-        <summary>Can I use my plan on more than one phone? <span class="plus">+</span></summary>
-        <div class="faq-a">Yes, up to 3 devices share the same account and the same clone slots.</div>
-      </details>
+    <div class="faq-layout">
+      <nav class="faq-topics">
+        <a href="#faq-general">General</a>
+        <a href="#faq-plans">Plans &amp; billing</a>
+        <a href="#faq-devices">Devices</a>
+        <a href="#faq-trouble">Troubleshooting</a>
+      </nav>
+      <div>
+        <div class="faq-cat" id="faq-general">
+          <h3>General</h3>
+          <div class="faq-group">
+            <details>
+              <summary>Is this safe to use with my real Discord accounts? <span class="plus">+</span></summary>
+              <div class="faq-a">Each clone is a separate, independently signed copy of Discord. We'd still suggest keeping at least one account on the official app, since running a modified client isn't something Discord's terms account for.</div>
+            </details>
+            <details>
+              <summary>Why isn't this on the Play Store? <span class="plus">+</span></summary>
+              <div class="faq-a">Google doesn't allow apps that modify other apps' packages. That's normal for tools like this — you install it the same safe way you'd install any file from a browser.</div>
+            </details>
+            <details>
+              <summary>Does it work on iPhone? <span class="plus">+</span></summary>
+              <div class="faq-a">Not currently. MultiX is Android only.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="faq-cat" id="faq-plans">
+          <h3>Plans &amp; billing</h3>
+          <div class="faq-group">
+            <details>
+              <summary>What happens if I stop paying? <span class="plus">+</span></summary>
+              <div class="faq-a">Your clones stop opening until you renew. Nothing is deleted — reactivating your plan brings everything straight back, including any packs you've already bought.</div>
+            </details>
+            <details>
+              <summary>Do packs expire? <span class="plus">+</span></summary>
+              <div class="faq-a">No. A pack is a one-time purchase and stays yours. It only counts toward your clone total while your base plan is active — see our <a href="terms.html#plans-and-payments">Terms</a> for how this could change in future.</div>
+            </details>
+            <details>
+              <summary>I paid but my plan didn't activate. What do I do? <span class="plus">+</span></summary>
+              <div class="faq-a">Message us on Telegram with a screenshot of your payment, and we'll sort it out directly.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="faq-cat" id="faq-devices">
+          <h3>Devices</h3>
+          <div class="faq-group">
+            <details>
+              <summary>Can I use my plan on more than one phone? <span class="plus">+</span></summary>
+              <div class="faq-a">Yes, up to 3 devices share the same account and the same clone slots.</div>
+            </details>
+            <details>
+              <summary>Can I swap out a device for a new phone? <span class="plus">+</span></summary>
+              <div class="faq-a">Yes. Remove the old device from the Account tab in the app, and your new one can take its place.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="faq-cat" id="faq-trouble">
+          <h3>Troubleshooting</h3>
+          <div class="faq-group">
+            <details>
+              <summary>A clone isn't sending notifications. <span class="plus">+</span></summary>
+              <div class="faq-a">Open the clone's settings from the Clones tab, allow notifications, and set its battery usage to Unrestricted.</div>
+            </details>
+            <details>
+              <summary>A clone won't open at all. <span class="plus">+</span></summary>
+              <div class="faq-a">This usually means your plan has expired or this device fell off your account's device list. Check the Home tab for a message explaining why.</div>
+            </details>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -331,15 +268,13 @@
   <div class="wrap foot-row">
     <div class="dim">© <span id="year"></span> MultiX</div>
     <div class="foot-links">
-      <a href="https://t.me/MultixSupport1" target="_blank" rel="noopener">Contact on Telegram</a>
-      <a href="ayomideojodun">Download</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">Contact on Telegram</a>
     </div>
   </div>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
