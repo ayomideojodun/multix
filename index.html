@@ -4,22 +4,45 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MultiX — Run multiple Discord accounts, for real</title>
-<link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="MultiX clones Discord into fully separate apps on your phone, so every account logs in, notifies, and runs on its own." />
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  .hero{padding:84px 0 60px;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center;}
-  .eyebrow{color:var(--blue); font-weight:600; font-size:14px; margin-bottom:14px;}
+  .hero{padding:70px 0 60px; overflow:hidden;}
+  .hero-glow{position:absolute; inset:-120px -40px auto -40px; height:620px; z-index:0; pointer-events:none;}
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:0.55;}
+  .blob-a{width:380px; height:380px; top:-120px; left:0; background:radial-gradient(circle, var(--blue), transparent 70%); animation:drift1 16s ease-in-out infinite;}
+  .blob-b{width:420px; height:420px; top:40px; right:-80px; background:radial-gradient(circle, var(--violet), transparent 70%); animation:drift2 20s ease-in-out infinite;}
+  @keyframes drift1{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,40px);}}
+  @keyframes drift2{0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,-30px);}}
+
+  .hero-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; position:relative; z-index:1;}
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:600; color:var(--text);
+    margin-bottom:22px;
+  }
+  .eyebrow-pill .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(52,211,153,0.2);}
   h1{font-size:46px; line-height:1.12;}
+  h1 .accent{background:linear-gradient(90deg, var(--blue), var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent;}
   .hero p.lead{margin-top:18px; font-size:17px; max-width:46ch; color:var(--dim);}
   .hero-actions{display:flex; gap:12px; margin-top:30px; flex-wrap:wrap;}
   .hero-note{margin-top:14px; font-size:13px; color:var(--dim);}
 
-  .mock{position:relative; height:340px;}
+  .hero-up{opacity:0; transform:translateY(16px); animation:heroUp 0.7s ease forwards;}
+  .hu1{animation-delay:.05s;} .hu2{animation-delay:.15s;} .hu3{animation-delay:.25s;} .hu4{animation-delay:.35s;}
+  @keyframes heroUp{to{opacity:1; transform:translateY(0);}}
+
+  .mock{position:relative; height:360px; z-index:1;}
+  .ring{position:absolute; border:1px solid var(--line); border-radius:50%; left:50%; top:50%; opacity:0.6;}
+  .ring1{width:260px; height:260px; margin:-130px 0 0 -130px;}
+  .ring2{width:340px; height:340px; margin:-170px 0 0 -170px; animation:spin 40s linear infinite;}
+  .ring2::before{content:""; position:absolute; width:6px; height:6px; border-radius:50%; background:var(--blue); top:-3px; left:50%; margin-left:-3px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
   .mcard{
     position:absolute; width:250px; background:var(--card); border:1px solid var(--line);
     border-radius:18px; padding:16px; opacity:0; transform:translateY(14px) scale(0.98);
@@ -30,11 +53,11 @@
   .mcard .name{font-weight:600; font-size:14px;}
   .mcard .msg{margin-top:12px; font-size:13px; color:var(--dim);}
   .badge{margin-left:auto; background:var(--red); color:#fff; font-size:11px; font-weight:700; min-width:20px; height:20px; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0 6px;}
-  .m1{top:0; left:10px; z-index:3; animation-delay:.05s;}
-  .m2{top:76px; left:70px; z-index:2; animation-delay:.2s;}
-  .m3{top:152px; left:40px; z-index:1; animation-delay:.35s;}
+  .m1{top:10px; left:20px; z-index:3; animation-delay:.4s;}
+  .m2{top:96px; left:80px; z-index:2; animation-delay:.55s;}
+  .m3{top:182px; left:50px; z-index:1; animation-delay:.7s;}
   @keyframes rise{to{opacity:1; transform:translateY(0) scale(1);}}
-  @media (prefers-reduced-motion:reduce){ .mcard{animation:none; opacity:1; transform:none;} html{scroll-behavior:auto;} }
+  @media (prefers-reduced-motion:reduce){ .mcard{animation:none; opacity:1; transform:none;} .hero-up{animation:none; opacity:1; transform:none;} .blob,.ring2{animation:none;} }
 
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
   .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px;}
@@ -76,6 +99,7 @@
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;}
     .mock{height:300px; margin-top:10px;}
+    .ring1,.ring2{display:none;}
     .steps,.plans,.packs{grid-template-columns:1fr 1fr;}
     h1{font-size:34px;}
     .faq-layout{grid-template-columns:1fr;}
@@ -89,24 +113,17 @@
 <header>
   <div class="nav">
     <a class="brand" href="index.html">
-      <svg class="logo" viewBox="0 0 192 192" width="34" height="34" aria-label="MultiX logo">
-        <defs>
-          <linearGradient id="navg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#2F7BFF"/>
-            <stop offset="1" stop-color="#6C5CFF"/>
-          </linearGradient>
-        </defs>
+      <svg width="34" height="34" viewBox="0 0 192 192" aria-label="MultiX logo">
+        <defs><linearGradient id="navg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#6C5CFF"/>
+        </linearGradient></defs>
         <rect width="192" height="192" rx="46" fill="url(#navg)"/>
-        <g stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.95">
-          <line x1="96" y1="96" x2="130" y2="66"/>
-          <line x1="96" y1="96" x2="128" y2="134"/>
-          <line x1="96" y1="96" x2="54" y2="118"/>
+        <g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.95">
+          <line x1="96" y1="96" x2="130" y2="66"/><line x1="96" y1="96" x2="128" y2="134"/><line x1="96" y1="96" x2="54" y2="118"/>
         </g>
-        <circle cx="96" cy="96" r="24" fill="#ffffff"/>
-        <circle cx="128" cy="134" r="13" fill="#ffffff"/>
-        <circle cx="54" cy="118" r="13" fill="#ffffff"/>
-        <circle cx="130" cy="66" r="13" fill="#ffffff"/>
-        <circle cx="146" cy="50" r="16" fill="url(#navg)" stroke="#ffffff" stroke-width="5"/>
+        <circle cx="96" cy="96" r="24" fill="#fff"/><circle cx="128" cy="134" r="13" fill="#fff"/>
+        <circle cx="54" cy="118" r="13" fill="#fff"/><circle cx="130" cy="66" r="13" fill="#fff"/>
+        <circle cx="146" cy="50" r="16" fill="url(#navg)" stroke="#fff" stroke-width="5"/>
         <circle cx="146" cy="50" r="9" fill="#FF5C6C"/>
       </svg>
       <div class="wordmark">MultiX</div>
@@ -115,25 +132,46 @@
       <a href="#how">How it works</a>
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how">How it works</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a class="btn btn-primary" href="#download">Download MultiX</a>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
+    <div class="hero-glow" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+    </div>
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">For Android</div>
-        <h1>Every Discord account you own, logged in and notifying at once.</h1>
-        <p class="lead">MultiX turns one Discord app into several completely separate ones on your phone. Each clone has its own login, its own storage, and its own real-time notifications — just like the original app.</p>
-        <div class="hero-actions">
+        <div class="eyebrow-pill hero-up hu1"><span class="dot"></span> Now accepting new accounts</div>
+        <h1 class="hero-up hu2">Every Discord account you own, <span class="accent">logged in and notifying</span> at once.</h1>
+        <p class="lead hero-up hu3">MultiX turns one Discord app into several completely separate ones on your phone. Each clone has its own login, its own storage, and its own real-time notifications — just like the original app.</p>
+        <div class="hero-actions hero-up hu4">
           <a class="btn btn-primary" href="#download">Download MultiX</a>
           <a class="btn btn-ghost" href="#plans">See plans</a>
         </div>
-        <p class="hero-note">Android only. Installed outside the Play Store — we'll show you how.</p>
+        <p class="hero-note hero-up hu4">Android only. Installed outside the Play Store — we'll show you how.</p>
       </div>
       <div class="mock" aria-hidden="true">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
         <div class="mcard m1">
           <div class="top"><div class="icon">1</div><div class="name">Discord 1</div><div class="badge">3</div></div>
           <div class="msg">"are we still on for raid night?"</div>
@@ -290,11 +328,27 @@
     <div class="foot-links">
       <a href="terms.html">Terms of Service</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="https://t.me/MultixSupport1" target="_blank" rel="noopener">Contact on Telegram</a>
+      <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">Contact on Telegram</a>
     </div>
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.classList.remove('active');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+  }
+</script>
 </body>
 </html>
