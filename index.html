@@ -11,11 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
 <style>
-  .hero{padding:70px 0 60px; overflow:hidden;}
-  .hero-glow{position:absolute; inset:-120px -40px auto -40px; height:620px; z-index:0; pointer-events:none;}
+  .hero{padding:70px 0 60px; overflow:hidden; position:relative;}
+  .hero-glow{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
   .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:0.55;}
-  .blob-a{width:380px; height:380px; top:-120px; left:0; background:radial-gradient(circle, var(--blue), transparent 70%); animation:drift1 16s ease-in-out infinite;}
-  .blob-b{width:420px; height:420px; top:40px; right:-80px; background:radial-gradient(circle, var(--violet), transparent 70%); animation:drift2 20s ease-in-out infinite;}
+  .blob-a{width:380px; height:380px; top:-100px; left:2%; background:radial-gradient(circle, var(--blue), transparent 70%); animation:drift1 16s ease-in-out infinite;}
+  .blob-b{width:440px; height:440px; top:10px; right:2%; background:radial-gradient(circle, var(--violet), transparent 70%); animation:drift2 20s ease-in-out infinite;}
   @keyframes drift1{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,40px);}}
   @keyframes drift2{0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,-30px);}}
 
@@ -99,7 +99,8 @@
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;}
     .mock{height:300px; margin-top:10px;}
-    .ring1,.ring2{display:none;}
+    .ring1{width:200px; height:200px; margin:-100px 0 0 -100px;}
+    .ring2{width:260px; height:260px; margin:-130px 0 0 -130px;}
     .steps,.plans,.packs{grid-template-columns:1fr 1fr;}
     h1{font-size:34px;}
     .faq-layout{grid-template-columns:1fr;}
@@ -153,36 +154,38 @@
 </header>
 
 <main>
-  <section class="hero wrap">
+  <section class="hero">
     <div class="hero-glow" aria-hidden="true">
       <div class="blob blob-a"></div>
       <div class="blob blob-b"></div>
     </div>
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow-pill hero-up hu1"><span class="dot"></span> Now accepting new accounts</div>
-        <h1 class="hero-up hu2">Every Discord account you own, <span class="accent">logged in and notifying</span> at once.</h1>
-        <p class="lead hero-up hu3">MultiX turns one Discord app into several completely separate ones on your phone. Each clone has its own login, its own storage, and its own real-time notifications — just like the original app.</p>
-        <div class="hero-actions hero-up hu4">
-          <a class="btn btn-primary" href="#download">Download MultiX</a>
-          <a class="btn btn-ghost" href="#plans">See plans</a>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-pill hero-up hu1"><span class="dot"></span> Now accepting new accounts</div>
+          <h1 class="hero-up hu2">Every Discord account you own, <span class="accent">logged in and notifying</span> at once.</h1>
+          <p class="lead hero-up hu3">MultiX turns one Discord app into several completely separate ones on your phone. Each clone has its own login, its own storage, and its own real-time notifications — just like the original app.</p>
+          <div class="hero-actions hero-up hu4">
+            <a class="btn btn-primary" href="#download">Download MultiX</a>
+            <a class="btn btn-ghost" href="#plans">See plans</a>
+          </div>
+          <p class="hero-note hero-up hu4">Android only. Installed outside the Play Store — we'll show you how.</p>
         </div>
-        <p class="hero-note hero-up hu4">Android only. Installed outside the Play Store — we'll show you how.</p>
-      </div>
-      <div class="mock" aria-hidden="true">
-        <div class="ring ring1"></div>
-        <div class="ring ring2"></div>
-        <div class="mcard m1">
-          <div class="top"><div class="icon">1</div><div class="name">Discord 1</div><div class="badge">3</div></div>
-          <div class="msg">"are we still on for raid night?"</div>
-        </div>
-        <div class="mcard m2">
-          <div class="top"><div class="icon">2</div><div class="name">Discord 2</div><div class="badge">12</div></div>
-          <div class="msg">"new ticket in #support"</div>
-        </div>
-        <div class="mcard m3">
-          <div class="top"><div class="icon">3</div><div class="name">Discord 3</div><div class="badge">1</div></div>
-          <div class="msg">"you up?"</div>
+        <div class="mock" aria-hidden="true">
+          <div class="ring ring1"></div>
+          <div class="ring ring2"></div>
+          <div class="mcard m1">
+            <div class="top"><div class="icon">1</div><div class="name">Discord 1</div><div class="badge">3</div></div>
+            <div class="msg">"are we still on for raid night?"</div>
+          </div>
+          <div class="mcard m2">
+            <div class="top"><div class="icon">2</div><div class="name">Discord 2</div><div class="badge">12</div></div>
+            <div class="msg">"new ticket in #support"</div>
+          </div>
+          <div class="mcard m3">
+            <div class="top"><div class="icon">3</div><div class="name">Discord 3</div><div class="badge">1</div></div>
+            <div class="msg">"you up?"</div>
+          </div>
         </div>
       </div>
     </div>
